@@ -29,3 +29,6 @@ coming soon.
     *3) Supported HTTP/1, HTTP/2, WebSocket, Ftp on HTTP.
     **) Of course, can Filtering by ACL, Authentification of proxy, SSL Intercept.
         and can change HTTP header.
+
+    2. Plugin for User Library
+    
