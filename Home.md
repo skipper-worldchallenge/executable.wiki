@@ -1,6 +1,6 @@
-Now editing.
-
-1. Connection Model
+Now editing.<br>
+<br>
+1. Connection Model<br>
 
   Web Servers       OwnServers           Web Servers     OwnServers
    on Internet      on Internet           on Internet    on Internet
