@@ -1,6 +1,6 @@
-Now editing.<br>
-<br>
-1. Connection Model<br>
+Now editing.
+<p>
+1. Connection Model
 
   Web Servers       OwnServers           Web Servers     OwnServers
    on Internet      on Internet           on Internet    on Internet
@@ -27,4 +27,4 @@ Now editing.<br>
 *3) Supported HTTP/1, HTTP/2, WebSocket, Ftp on HTTP.
 **) Of course, can Filtering by ACL, Authentification of proxy, SSL Intercept.
     and can change HTTP header.
-
+</p>
