@@ -1,8 +1,8 @@
 coming soon.
 
-  
-    1. Connection Types
 
+    1. Connection Types
+    ----------------------------------------------------------------
       Web Servers       OwnServers           Web Servers     OwnServers
        on Internet      on Internet           on Internet    on Internet
          ^                 ^                         ^       ^
@@ -23,12 +23,65 @@ coming soon.
 
     *1) This system has 2 connection types.
         and can has some accepted IPaddr/Port if server has multi IP-address,
-        and can use some upstream own address by ACL. so that at upstream swith, can operate routing.
-    *2) Forward and Reverse Proxy can operate "simultaneously".
+        and can use some upstream own address(outgoing address) by ACL.
+        so that at upstream swith, can operate routing.
+    *2) Forward and Reverse Proxy can provide "simultaneously".
         When using ReverseProxy, it are distributed by ACL, for exmaple OwnPort and host.
     *3) Supported HTTP/1, HTTP/2, WebSocket, Ftp on HTTP.
     **) Of course, can Filtering by ACL, Authentification of proxy, SSL Intercept.
         and can change HTTP header.
 
+
     2. Plugin for User Library
-    
+    ----------------------------------------------------------------
+      you can have hook functions below.
+
+    2-1. http request
+      1) receive http-request-header.
+      2) [hook] requestHttpPreFtr(ProxyRequest *req, int &res)
+           you can intercept this request, and can continue to (3) operation by return code.
+      3) filter http-request-header
+      4) [hook] requestHttpPostFtr(ProxyRequest *req, int &res)
+           you can intercept this request, and can continue to (5) operation by return code.
+      5) receive http-request-body.
+         :
+
+    2-2. web socket
+         :
+         : header opreation
+         :
+      1) [hook] recvWebSocketClt(ProxyRequest *req, int &res)
+           when receiving datas from client.
+           you can intercept this message, and can continue to proxy operation by this system.
+      2) [hook] recvWebSocketSrv(ProxyRequest *req, int &res)
+           when receiving datas from web-server.
+           you can intercept this message, and can continue to proxy operation by this system.
+
+    2-3. when not decoding https
+      1) [hook] recvTcpClt(ProxyRequest *req, int &res)
+           after exchanging CONNECT, you can receive raw datas from client.
+           you can intercept this message, and can continue to proxy operation by this system.
+      2) [hook] recvTcpSrv(ProxyRequest *req, int &res)
+           after exchanging CONNECT, you can receive raw datas from web server.
+           you can intercept this message, and can continue to proxy operation by this system.
+
+    2-4. timeout
+      1) [hook] timeoutCom(time_t lastAccessTime)
+           when there's no receiving data from client and web-server.
+           you can intercept this event, and can continue to proxy operation by this system.
+
+    2-5. initialize and terminate
+      1) [hook] proxylet_init(const char *curdir)
+        you can initialize for your function. for example, you can also load library.
+      2) [hook] proxylet_term()
+        you can handle at terminating this system.
+
+    2-6. Basic
+      1) you can continue to next operation by this system and terminate your operation.
+      2) you have function of receiving and sending by ProxyRequest class.
+       for example,
+          bool recvFromClt(int rlen, bool partial, int timeoutmili, char **recvbuf, int &recvlen)
+          bool recvFromSrv(int rlen, bool partial, int timeoutmili, char **recvbuf, int &recvlen)
+          bool sndToClt(char  *buf, int sndlen, int timeoutmili)
+          bool sndToSrv(char  *buf, int sndlen, int timeoutmili)
+          bool recvWebSockHdrFromClt(int timeoutmili, WebSockHdr &hdr)
