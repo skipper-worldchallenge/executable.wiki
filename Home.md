@@ -1,5 +1,8 @@
 coming soon.
 
+This system has powerful proxy functions. Apart from that, this system divides client---web-server connection like below,  
+[client] ---conn#1--- [Skipper] ---conn#2--- [Server]  
+This means that we can customize with conn#2. for example, we can apply MPLS-path, NG-TCP, other else as gateway of overlay-net.  In other words, This system will be Next Generation Variable Gateway with security. so that I need new idea as new variable gateway and working member with me to provide New Value to the world.   
 
     1. Connection Types
     ----------------------------------------------------------------
