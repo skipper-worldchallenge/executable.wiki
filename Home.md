@@ -85,3 +85,33 @@ coming soon.
           bool sndToClt(char  *buf, int sndlen, int timeoutmili)
           bool sndToSrv(char  *buf, int sndlen, int timeoutmili)
           bool recvWebSockHdrFromClt(int timeoutmili, WebSockHdr &hdr)
+
+
+    3. Condition types of ACL
+    ----------------------------------------------------------------
+      srcipv4       A.B.C.D
+      srcipv4scp    A.B.C.D-A.B.C.D
+      srcipv6       X:X::X:X
+      srcipv6scp    X:X::X:X-X:X::X:X
+      srcgeo        Country code (2 charctor)
+      dstipv4       A.B.C.D
+      dstipv4scp    A.B.C.D-A.B.C.D
+      dstipv6       X:X::X:X
+      dstipv6scp    X:X::X:X-X:X::X:X
+      dstport       Number(0-65535)
+      dstgeo        Country code (2 charctor)
+      ownipv4       A.B.C.D
+      ownipv6       X:X::X:X
+      ownport       Number(0-65535)
+      protocol      http|https|ftp
+      url           string
+      host          string
+      reqhdr        http/1 request header
+      reshdr        http/1 response header
+      reqhdr2       http/2 request header
+      reshdr2       http/2 rexponse header
+      query         string for filtering http request query
+      reqbody       string for http request body
+      resbody       string for http response body
+      wday          0-6 for Sunday,...,Saturday
+      daytime       day time
