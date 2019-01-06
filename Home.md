@@ -4,7 +4,26 @@ This system has powerful proxy functions. Apart from that, this system divides c
 [client] ---conn#1--- [Skipper] ---conn#2--- [Server]  
 This means that we can customize with conn#2. for example, we can apply MPLS-path, NG-TCP, other else as gateway of overlay-net.  In other words, This system will be Next Generation Variable Gateway with security. so that I need new idea as new variable gateway and working member with me to provide New Value to the world.   
 
-    1. Connection Types
+    1. Summary
+      Skipper is Valued-Secure Web Gateway and has specific any function below.
+
+      1) Supported HTTP/2 intercept(decode) and WebSocket, of couse HTTP/1, FTP.  
+      2) To enbbed User Library is possible.   
+      3) Filterling  
+        - Now Skipper dont have URL-Filtering DB, But Skipper can filter WebRequest by ACL that Client set, 
+          Filter Target:  below ACL
+        - Skipper can filter WebRequest by [Snort] Rules and Reputation.
+            as forward-proxy: upstream-direction only(home_net->external_net),   
+            as reverse-proxy: upstream-direction only(external_net->home_net)  
+        * When blocking, this system doesnot display blocking-page, only disconnecting.
+      4) Multiple Authentiations(LDAP/NTLM/Private)    
+      5) Detailed Logging for SIEM.  
+      6) Rich Setting GUI.  
+      7) Multi-environment as Windows, Linux.  
+      8) [New R02] Preverse Proxy function!  
+
+
+    2. Connection Types
     ----------------------------------------------------------------
       Web Servers       OwnServers           Web Servers     OwnServers
        on Internet      on Internet           on Internet    on Internet
@@ -35,11 +54,11 @@ This means that we can customize with conn#2. for example, we can apply MPLS-pat
         and can change HTTP header.
 
 
-    2. Plugin for User Library
+    3. Plugin for User Library
     ----------------------------------------------------------------
       you can have hook functions below.
 
-    2-1. http request
+    3-1. http request
       1) receive http-request-header.
       2) [hook] requestHttpPreFtr(ProxyRequest *req, int &res)
            you can intercept this request, and can continue to (3) operation by return code.
@@ -49,7 +68,7 @@ This means that we can customize with conn#2. for example, we can apply MPLS-pat
       5) receive http-request-body.
          :
 
-    2-2. web socket
+    3-2. web socket
          :
          : header opreation
          :
@@ -60,7 +79,7 @@ This means that we can customize with conn#2. for example, we can apply MPLS-pat
            when receiving datas from web-server.
            you can intercept this message, and can continue to proxy operation by this system.
 
-    2-3. when not decoding https
+    3-3. when not decoding https
       1) [hook] recvTcpClt(ProxyRequest *req, int &res)
            after exchanging CONNECT, you can receive raw datas from client.
            you can intercept this message, and can continue to proxy operation by this system.
@@ -68,18 +87,18 @@ This means that we can customize with conn#2. for example, we can apply MPLS-pat
            after exchanging CONNECT, you can receive raw datas from web server.
            you can intercept this message, and can continue to proxy operation by this system.
 
-    2-4. timeout
+    3-4. timeout
       1) [hook] timeoutCom(time_t lastAccessTime)
            when there's no receiving data from client and web-server.
            you can intercept this event, and can continue to proxy operation by this system.
 
-    2-5. initialize and terminate
+    3-5. initialize and terminate
       1) [hook] proxylet_init(const char *curdir)
         you can initialize for your function. for example, you can also load library.
       2) [hook] proxylet_term()
         you can handle at terminating this system.
 
-    2-6. Basic
+    3-6. Basic
       1) you can continue to next operation by this system and terminate your operation.
       2) you have function of receiving and sending by ProxyRequest class.
        for example,
@@ -90,7 +109,7 @@ This means that we can customize with conn#2. for example, we can apply MPLS-pat
           bool recvWebSockHdrFromClt(int timeoutmili, WebSockHdr &hdr)
 
 
-    3. Condition types of ACL
+    4. Condition types of ACL
     ----------------------------------------------------------------
       srcipv4       A.B.C.D
       srcipv4scp    A.B.C.D-A.B.C.D
@@ -118,3 +137,5 @@ This means that we can customize with conn#2. for example, we can apply MPLS-pat
       resbody       string for http response body
       wday          0-6 for Sunday,...,Saturday
       daytime       day time
+      reqwebsock    now making, coming soon.  
+      reswebsock    now making, coming soon.  
