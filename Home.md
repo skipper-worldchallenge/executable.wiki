@@ -18,9 +18,10 @@ This means that we can customize with conn#2. for example, we can apply MPLS-pat
         * When blocking, this system doesnot display blocking-page, only disconnecting.
       4) Multiple Authentiations(LDAP/NTLM/Private)    
       5) Detailed Logging for SIEM.  
-      6) Rich Setting GUI.  
-      7) Multi-environment as Windows, Linux.  
-      8) [New R02] Preverse Proxy function!  
+      6) Cache for static contents.  
+      7) Rich Setting GUI.  
+      8) Multi-environment as Windows, Linux.  
+      9) [New R02] Preverse Proxy function!  
 
 
     2. Connection Types
